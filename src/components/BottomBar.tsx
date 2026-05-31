@@ -1,8 +1,8 @@
 export function BottomBar() {
   return (
     <footer className="chrome-bar bottom-bar">
-      <span>COPYRIGHT 2026 2ADVANCED STUDIOS, THE FWA</span>
-      <span>DOSSIER R-07 // ESTABLISHED 1999.05</span>
+      <span>THE KESEY SIGNAL // ROB FORD / THE FWA / 2ADVANCED</span>
+      <span>RUV.NET REFERENCE: AGENTIC ENGINEERING, RESTRAINT, TRUST</span>
     </footer>
   );
 }

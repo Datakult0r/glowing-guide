@@ -9,6 +9,7 @@ export function BuyButton({ label }: BuyButtonProps) {
     <a className="buy-button" href="#">
       <span />
       {label}
+      <small>Acquire</small>
       <ArrowUpRight size={16} />
     </a>
   );

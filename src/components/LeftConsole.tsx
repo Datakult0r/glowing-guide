@@ -22,16 +22,16 @@ export function LeftConsole({ serverTime }: LeftConsoleProps) {
       variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
     >
       <motion.div variants={panelVariant}>
-        <HudPanel eyebrow="2ADVANCED SERVER ACCESS" title="BACKEND ADMIN">
+        <HudPanel eyebrow="CREDIBILITY LAYER" title="Verified Console">
           <div className="emblem-wrap">
             <div className="advanced-emblem">
               <span>2A</span>
               <i />
             </div>
             <div>
-              <p className="mono-muted">SYSTEM / ARRAY</p>
+              <p className="mono-muted">DOSSIER CLOCK</p>
               <strong>{serverTime}</strong>
-              <small>SERVER TIME // GMT LOCK</small>
+              <small>GMT // OPERATIONAL LOCK</small>
             </div>
           </div>
           <div className="readout-grid">
@@ -46,7 +46,7 @@ export function LeftConsole({ serverTime }: LeftConsoleProps) {
       </motion.div>
 
       <motion.div variants={panelVariant}>
-        <HudPanel title="NAVIGATE" className="navigation-panel">
+        <HudPanel title="Navigate" className="navigation-panel">
           <nav>
             {navItems.map((item) => (
               <NavRow key={item.target} {...item} />
@@ -56,7 +56,7 @@ export function LeftConsole({ serverTime }: LeftConsoleProps) {
       </motion.div>
 
       <motion.div variants={panelVariant}>
-        <HudPanel title="TELEMETRY">
+        <HudPanel title="Signal Telemetry">
           <div className="telemetry-grid">
             {telemetryBlocks.map((block) => (
               <div className="telemetry-block" key={block.label}>
@@ -67,15 +67,15 @@ export function LeftConsole({ serverTime }: LeftConsoleProps) {
             ))}
           </div>
           <div className="filesystem">
-            <div><Server size={14} /> ROOT://FIELD-STATION</div>
-            <div><FolderTree size={14} /> /DOSSIER/R-07/KESey</div>
-            <div><Database size={14} /> .NET 44562 // CACHE HOT</div>
+            <div><Server size={14} /> ROOT://KES-OS/DOSSIER</div>
+            <div><FolderTree size={14} /> /ARCHIVE/R-07/KESey</div>
+            <div><Database size={14} /> AGENTIC REFERENCE // RUV.NET</div>
           </div>
         </HudPanel>
       </motion.div>
 
       <motion.div variants={panelVariant}>
-        <HudPanel title="//SYS" className="sys-panel">
+        <HudPanel title="Launch System" className="sys-panel">
           {sysRows.map((row) => (
             <div className="sys-row" key={row.label}>
               <LockKeyhole size={13} />
@@ -85,7 +85,7 @@ export function LeftConsole({ serverTime }: LeftConsoleProps) {
           ))}
           <div className="disc-meter">
             <Disc3 size={16} />
-            <span>887A // SIGNAL BUFFER</span>
+            <span>887A // TRUST BUFFER</span>
           </div>
         </HudPanel>
       </motion.div>

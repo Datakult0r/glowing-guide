@@ -10,13 +10,19 @@ export function TopBar({ soundOn, onToggleSound }: TopBarProps) {
     <header className="chrome-bar top-bar">
       <div className="brand-lockup">
         <span className="mini-emblem">2A</span>
-        <span>2ADVANCED.STUDIOS // FIELD-STATION 02</span>
+        <span>KES-OS // AGENTIC DOSSIER</span>
       </div>
-      <div className="chrome-center">DOSSIER R-07 // ESTABLISHED 1999.05</div>
-      <button className="sound-toggle" type="button" onClick={onToggleSound} aria-pressed={soundOn}>
+      <div className="chrome-center">RUV-FUSION V1 // 1999 WEB TRACE</div>
+      <button
+        className="sound-toggle"
+        type="button"
+        onClick={onToggleSound}
+        aria-label={soundOn ? "Disable ambient signal audio" : "Enable ambient signal audio"}
+        aria-pressed={soundOn}
+      >
         <RadioTower size={14} />
         <span className={soundOn ? "sound-dot is-on" : "sound-dot"} />
-        SOUND :: {soundOn ? "ON" : "OFF"}
+        SIGNAL :: {soundOn ? "LIVE" : "MUTE"}
       </button>
     </header>
   );

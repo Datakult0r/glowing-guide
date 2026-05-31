@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BottomBar } from "./components/BottomBar";
 import { LeftConsole } from "./components/LeftConsole";
 import { RightTerminal } from "./components/RightTerminal";
@@ -15,8 +15,10 @@ function formatServerTime(date: Date) {
 }
 
 export default function App() {
-  const [soundOn, setSoundOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [audioAvailable, setAudioAvailable] = useState(true);
   const serverTime = useMemo(() => formatServerTime(now), [now]);
 
   useEffect(() => {
@@ -25,16 +27,49 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = "The Kesey Signal // 2Advanced Field Station";
+    document.title = "The Kesey Signal // rUv Fusion Dossier";
+  }, []);
+
+  useEffect(() => {
+    if (!soundOn || !audioAvailable) {
+      audioRef.current?.pause();
+      return;
+    }
+
+    if (!audioRef.current) {
+      const audio = new Audio("/ambient.mp3");
+      audio.loop = true;
+      audio.volume = 0.22;
+      audio.preload = "auto";
+      audio.addEventListener("error", () => {
+        setAudioAvailable(false);
+        setSoundOn(false);
+      });
+      audioRef.current = audio;
+    }
+
+    audioRef.current.play().catch(() => {
+      setSoundOn(false);
+    });
+  }, [audioAvailable, soundOn]);
+
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
+    };
   }, []);
 
   return (
     <div className="signal-page">
       <div className="ambient-code code-a">998A</div>
       <div className="ambient-code code-b">887A</div>
-      <div className="ambient-code code-c">.NET 44562</div>
+      <div className="ambient-code code-c">AGENTIC // DOSSIER</div>
       <div className="console-shell">
-        <TopBar soundOn={soundOn} onToggleSound={() => setSoundOn((value) => !value)} />
+        <TopBar
+          soundOn={soundOn}
+          onToggleSound={() => setSoundOn((value) => (audioAvailable ? !value : false))}
+        />
         <div className="console-grid">
           <RightTerminal />
           <LeftConsole serverTime={serverTime} />
